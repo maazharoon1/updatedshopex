@@ -16,10 +16,10 @@ const Index = () => {
 
   // Get 8 unique cover images from projects for the grid (4x2)
   const gridImages = [
-    "pa01",
-    "s01",
-    "fl01",
-    "ui01",
+    "/portfolio/flyers-brochures/Sfl05.png",
+    "/portfolio/social-media-post/SSM12.jpg",
+    "/portfolio/packaging-design/Spa03.png",
+    "/portfolio/logo-design/SL60-4.jpg",
  
   ];
 
