@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { RotateCcw, ZoomIn } from "lucide-react";
-import { AdvancedImage } from "@cloudinary/react";
+import { PortfolioImage } from "@/components/PortfolioImage";
 import { getCloudinaryImage } from "@/lib/cloudinary";
 
 interface ZoomInViewProps {
@@ -107,7 +107,7 @@ export function ZoomInView({ src, alt, className = "", cldWidth, cldHeight, crop
       onDoubleClick={toggleZoom}
       style={{ touchAction: zoom > 1 ? "none" : "pan-y" }}
     >
-      <AdvancedImage
+      <PortfolioImage
         cldImg={getCloudinaryImage(src, { width: cldWidth, height: cldHeight, crop })}
         alt={alt}
         onLoad={onLoad}

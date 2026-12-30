@@ -16,6 +16,10 @@ export function getCloudinaryImage(
   { width, height, crop = "limit", quality = "auto:good" }: CloudinaryImageOptions = {},
 ) {
   const image = cld.image(publicId).format("auto").quality(quality);
+  if (publicId.startsWith("/portfolio/")) {
+    image.toURL = () => publicId;
+    return image;
+  }
 
   if (width || height) {
     const resizeAction = crop === "fill" ? fill() : crop === "fit" ? fit() : limitFit();

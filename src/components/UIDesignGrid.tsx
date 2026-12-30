@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { AdvancedImage } from "@cloudinary/react";
+import { PortfolioImage } from "@/components/PortfolioImage";
 import type { Project } from "@/data/projects";
 import { getCloudinaryImage } from "@/lib/cloudinary";
 import "./UIDesignGrid.css";
@@ -31,7 +31,7 @@ function UIDesignCard({ project, onPreview }: { project: Project; onPreview: () 
 
   const preview = (
       <span ref={windowRef} className="ui-design-window" style={{ "--preview-offset": `${-overflow}px` } as CSSProperties}>
-        <AdvancedImage
+        <PortfolioImage
           cldImg={getCloudinaryImage(project.mainImage, { width: 640, crop: "limit" })}
           srcSet={sourceSet(project.mainImage, [320, 480, 640, 960, 1280])}
           sizes={cardSizes}

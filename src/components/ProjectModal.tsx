@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { ZoomInView } from "@/components/ZoomInView";
-import { AdvancedImage } from "@cloudinary/react";
+import { PortfolioImage } from "@/components/PortfolioImage";
 import { getCloudinaryImage } from "@/lib/cloudinary";
 import * as Dialog from "@radix-ui/react-dialog";
 
@@ -131,7 +131,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     aria-label={`Show image ${index + 1}`}
                     aria-current={activeImageIndex === index ? "true" : undefined}
                   >
-                    <AdvancedImage
+                    <PortfolioImage
                       cldImg={getCloudinaryImage(image, { width: 240, height: 180, crop: "fill", quality: "auto:eco" })}
                       alt=""
                       loading="lazy"

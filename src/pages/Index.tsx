@@ -2,7 +2,7 @@ import { homeSeo } from "@/lib/seo";
 import { useEffect, useRef } from "react";
 import { Layout } from "@/components/Layout";
 import { useSeo } from "@/hooks/use-seo";
-import { AdvancedImage } from "@cloudinary/react";
+import { PortfolioImage } from "@/components/PortfolioImage";
 import { getCloudinaryImage } from "@/lib/cloudinary";
 import { PremiumSeparator } from "@/components/PremiumSeparator";
 import Work from "./Work";
@@ -79,7 +79,7 @@ const Index = () => {
                 key={index}
                 className="aspect-[3/4] overflow-hidden"
               >
-                <AdvancedImage
+                <PortfolioImage
                   cldImg={getCloudinaryImage(image, { width: 640, height: 850, crop: "fill", quality: "auto:eco" })}
                   srcSet={[240, 400, 640].map((width) => `${getCloudinaryImage(image, { width, height: Math.round(width * 850 / 640), crop: "fill", quality: "auto:eco" }).toURL()} ${width}w`).join(", ")}
                   sizes="(min-width: 1280px) 258px, (min-width: 768px) calc((100vw - 248px) / 4), calc((100vw - 120px) / 2)"

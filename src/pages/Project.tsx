@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { Layout } from "@/components/Layout";
 import { projects } from "@/data/projects";
 import { useSeo } from "@/hooks/use-seo";
-import { AdvancedImage } from "@cloudinary/react";
+import { PortfolioImage } from "@/components/PortfolioImage";
 import { getCloudinaryImage } from "@/lib/cloudinary";
 
 const Project = () => {
@@ -23,7 +23,7 @@ const Project = () => {
     <Layout noPadding headerRevealMode showEchelonFooter>
       {/* Hero - Full Screen */}
       <section className=" relative h-screen overflow-hidden">
-        <AdvancedImage
+        <PortfolioImage
           cldImg={getCloudinaryImage(project.mainImage, { width: 2000, height: 1200, crop: "fill" })}
           loading="eager"
           decoding="async"
@@ -110,7 +110,7 @@ const Project = () => {
               className="image-reveal animate-fade-in-up"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <AdvancedImage
+              <PortfolioImage
                 cldImg={getCloudinaryImage(image, { width: 1800, crop: "limit" })}
                 alt={`${project.title} - ${index + 1}`}
                 loading="lazy"

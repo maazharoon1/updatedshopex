@@ -1,4 +1,4 @@
-import { AdvancedImage } from "@cloudinary/react";
+import { PortfolioImage } from "@/components/PortfolioImage";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { getCloudinaryImage } from "@/lib/cloudinary";
@@ -54,7 +54,7 @@ export function ProjectCard({ id, title, category, image, isVideo, onClick }: Pr
         } as CSSProperties}
       >
         {!failed && <span className="project-card-placeholder" aria-hidden="true" />}
-        {!failed && <span className="project-card-art"><AdvancedImage
+        {!failed && <span className="project-card-art"><PortfolioImage
           cldImg={getCloudinaryImage(image, { width: 640, crop: "limit" })}
           srcSet={[240, 320, 480, 640, 960, 1280].map((width) =>
             `${getCloudinaryImage(image, { width, crop: "limit" }).toURL()} ${width}w`,

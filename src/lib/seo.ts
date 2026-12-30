@@ -23,6 +23,7 @@ export function canonicalUrl(path: string) {
 }
 
 export function socialImage(publicId: string) {
+  if (publicId.startsWith("/portfolio/")) return new URL(publicId, site.origin).href;
   return `https://res.cloudinary.com/fd9kyggd/image/upload/c_fill,w_1200,h_630/f_jpg/q_auto:good/${encodeURIComponent(publicId)}`;
 }
 
@@ -30,7 +31,7 @@ export const homeSeo: PageSeo = {
   title: "ShopEx Studio | Branding, Web Design & Animation",
   description: "Explore ShopEx Studio's portfolio of brand identity, web and mobile app design, animation, illustration, packaging, and visual content for brands.",
   canonicalPath: "/",
-  image: socialImage("pa01"),
+  image: socialImage("/portfolio/packaging-design/Spa35-M.jpg"),
   imageAlt: "Packaging design from the ShopEx Studio portfolio",
 };
 
